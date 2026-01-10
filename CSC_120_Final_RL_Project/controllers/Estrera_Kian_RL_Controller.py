@@ -148,24 +148,24 @@ def main():
     env = BallFollowEnv()
     
     # # Train PPO model
-    model_ppo = PPO("MlpPolicy", env, n_steps=512, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
-    model_ppo.learn(total_timesteps=100000)
-    model_ppo.save("ppo_discrete_ball_follow")
+    # model = PPO("MlpPolicy", env, n_steps=512, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
+    # model.learn(total_timesteps=100000)
+    # model.save("ppo_discrete_ball_follow")
     
     # Train DQN model
-    # model_dqn = DQN("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
-    # model_dqn.learn(total_timesteps=100000)
-    # model_dqn.save("dqn_discrete_ball_follow")
+    model = DQN("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='logs/')
+    model.learn(total_timesteps=100000)
+    model.save("dqn_discrete_ball_follow")
     
     # Train A2C model
-    # model_a2c = A2C("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
-    # model_a2c.learn(total_timesteps=100000)
-    # model_a2c.save("a2c_discrete_ball_follow")
+    # model = A2C("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='logs/')
+    # model.learn(total_timesteps=100000)
+    # model.save("a2c_discrete_ball_follow")
 
     # Test the best performing model
     obs, _ = env.reset()
     for _ in range(1000):
-        action, _ = model_ppo.predict(obs)
+        action, _ = model.predict(obs)
         obs, reward, terminated, truncated, info = env.step(action)
         if terminated or truncated:
             obs, _ = env.reset()
