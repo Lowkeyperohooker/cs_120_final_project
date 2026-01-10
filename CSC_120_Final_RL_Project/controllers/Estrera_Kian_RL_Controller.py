@@ -153,14 +153,14 @@ def main():
     # model.save("ppo_discrete_ball_follow")
     
     # Train DQN model
-    model = DQN("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='logs/')
-    model.learn(total_timesteps=100000)
-    model.save("dqn_discrete_ball_follow")
+    # model = DQN("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
+    # model.learn(total_timesteps=100000)
+    # model.save("dqn_discrete_ball_follow")
     
     # Train A2C model
-    # model = A2C("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='logs/')
-    # model.learn(total_timesteps=100000)
-    # model.save("a2c_discrete_ball_follow")
+    model = A2C("MlpPolicy", env, verbose=1, learning_rate=0.001, tensorboard_log='./logs/')
+    model.learn(total_timesteps=100000)
+    model.save("a2c_discrete_ball_follow")
 
     # Test the best performing model
     obs, _ = env.reset()
